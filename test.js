@@ -65,3 +65,19 @@ test('history bounded for cycles',()=>{
   for(let i=0;i<60;i++)a.run('step0')
   assert.throws(()=>a.run('step0'))
 })
+import {customFlow,loadCustom} from './site/custom.js'
+test('builder can fork a custom link exactly',()=>{
+ const f=customFlow(['Product review',['Owner','Request review'],['Reviewer','Approve work']])
+ const a=createDemo(f)
+ a.run('step0')
+ const b=loadCustom('build.'+f.encoded+'.'+a.encode())
+ assert.deepEqual(a.read(),b.engine.read())
+ assert.equal(b.config.subtitle,'Product review')
+ b.engine.switchRole('Reviewer');b.engine.run('step1')
+ assert.equal(a.read().state,'Step_1')
+})
+test('builder rejects invalid and oversized content',()=>{
+ assert.throws(()=>customFlow(['Title',['X','<b>'],['Y','Print']]))
+ assert.throws(()=>loadCustom('build.'+'A'.repeat(1450)))
+ assert.throws(()=>customFlow(['Title',['X','Print']]))
+})

@@ -98,7 +98,7 @@ flowchart LR
   B --> G[Share link]
 ```
 
-Use short IDs containing letters, digits, hyphens or underscores, up to 48 characters each. Use unique step IDs and a new scenario ID when changing the meaning of a workflow. A session supports up to 60 events. Give each host application its own workflow and renderer. Hosted links recognize the four bundled examples.
+Use short IDs containing letters, digits, hyphens or underscores, up to 48 characters each. Use unique step IDs and a new scenario ID when changing the meaning of a workflow. A session supports up to 60 events. Give each host application its own workflow and renderer. Hosted links support the four bundled examples and simple linear workflows made with Create demo. The builder accepts 2–6 steps with English labels. Custom links encode the complete scenario and trace in the fragment. Share a link before closing the tab to keep your work.
 
 Each snapshot includes the selected role and action sequence. It has no signature, authentication or expiry. Anyone can edit it or switch roles. Never put secrets or customer data into the workflow. Treat all demos as simulations and keep them disconnected from production actions. Reloading restores the linked starting point. To save later edits, share a new link.
 
