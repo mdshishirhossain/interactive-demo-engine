@@ -1,6 +1,6 @@
 # Interactive Demo Engine
 
-[**Open the playground ↗**](https://demo-engine-shishir.vercel.app/) · [Try a parcel already in transit](https://demo-engine-shishir.vercel.app/#v1.parcel.Courier.step0.step1) · [Examples](site/scenarios.js)
+[**Build a demo ↗**](https://mdshishirhossain.github.io/interactive-demo-engine/) · [Vercel playground](https://demo-engine-shishir.vercel.app/) · [Try a parcel already in transit](https://demo-engine-shishir.vercel.app/#v1.parcel.Courier.step0.step1) · [Examples](site/scenarios.js)
 
 Build a working product walkthrough with roles, reversible actions and shareable links. A visitor can pick up a parcel as a courier, hand it to a recipient and share that moment with someone else. Each visitor gets their own copy.
 
@@ -8,6 +8,10 @@ Build a working product walkthrough with roles, reversible actions and shareable
 - Optional React hook for React 18 and later, including Next.js client components.
 - Local CLI for creating a starter workflow and checking reachability.
 - Four fictional examples covering delivery, transfers, home tours and group travel.
+
+## Build without code
+
+Open [Demo builder](https://mdshishirhossain.github.io/interactive-demo-engine/) and choose **Create demo**. Give it an English title and 2–6 actions, each assigned to a role. Select **Run demo**, take a step, then **Share** to copy a self-contained link. Use **Embed demo** to copy an iframe, or **Inspect** to copy the JSON configuration for your application. Each visitor gets a separate copy. Save your link before closing the page.
 
 ## Start in a minute
 
