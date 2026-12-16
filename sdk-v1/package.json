@@ -1,0 +1,37 @@
+{
+  "name": "@mdshishirhossain/interactive-demo-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Build replayable, role-based product demos from finite workflows.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "default": "./react.js"
+    }
+  },
+  "bin": {
+    "demo-engine": "./cli.js"
+  },
+  "files": [
+    "index.js",
+    "react.js",
+    "*.d.ts",
+    "cli.js"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

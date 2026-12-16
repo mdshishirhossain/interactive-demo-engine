@@ -1,3 +1,4 @@
+import {Application,MockLab} from './Lab'
 import React,{useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight,ArrowRight,ArrowDown,RotateCcw,Copy,Check,Code2,Truck,Wallet,House,Plane,BookOpen,Share2,X,UserRound,Layers,Undo2,Terminal,Play,Braces,Monitor,Link2,Box,Sun,Moon} from 'lucide-react'
@@ -40,7 +41,7 @@ function CopyButton({value,label='Copy',primary=false}){
 function Modal({title,close,children}){
  const d=useRef()
  useEffect(()=>{const el=d.current;el.showModal();return()=>el.close()},[])
- return <dialog ref={d} aria-label={title} onCancel={close}><div className="row"><h2>{title}</h2><button className="circle" aria-label="Close" onClick={close}><X/></button></div>{children}</dialog>
+ return <dialog className={title==='Demo builder'?'wide':''} ref={d} aria-label={title} onCancel={close}><div className="row"><h2>{title}</h2><button className="circle" aria-label="Close" onClick={close}><X/></button></div>{children}</dialog>
 }
 function Visual({i,n}){
  if(!i)return <Route step={n}/>
@@ -57,33 +58,36 @@ function App(){
  const [draft,saveDraft]=useState(config)
  const all=draft?[...examples,draft]:examples
  const s=useDemo(engine),a=config||examples[i],n=s.history.length,step=s.next[0],Icon=icons[i]
- const [modal,M]=useState(''),[code,C]=useState(false),[dark,D]=useState(()=>localStorage.getItem('appearance')==='dark')
+ const [modal,M]=useState(!embed&&new URLSearchParams(location.search).has('create')?'Demo builder':''),[code,C]=useState(false),[dark,D]=useState(()=>localStorage.getItem('appearance')==='dark')
  const play=useRef()
  const url=base+'#'+(config?'build.'+config.encoded+'.':'')+engine.encode()
+ const cloud='https://demo-studio-shishir.vercel.app/'
+ const cloudLink=cloud+'#save.'+(config?'build.'+config.encoded+'.':'')+(step?engine.encode():createDemo(a).encode())
  const iframe='<iframe title="'+a.subtitle+' demo" src="'+url.replace('/#','/?embed=1#')+'" width="100%" height="900" loading="lazy"></iframe>'
- const install='npm install '+base+'mdshishirhossain-interactive-demo-engine-0.1.0.tgz'
+ const install='npm install '+base+'mdshishirhossain-interactive-demo-engine-0.2.0.tgz'
  useEffect(()=>{
   if(!embed&&location.hash)play.current.scrollIntoView()
   function change(){const data=start();if(data.config)saveDraft(data.config);set(data);play.current.scrollIntoView()}
   window.addEventListener('hashchange',change)
   return()=>window.removeEventListener('hashchange',change)
  },[])
- function choose(j){set({i:j,config:j===4?draft:null,engine:createDemo(all[j])});C(false);history.replaceState(null,'',location.pathname+location.search)}
- function close(){M('')}
+ function choose(j){set({i:j,config:j===4?draft:null,engine:createDemo(all[j])});C(false);history.replaceState(null,'',location.pathname+(embed?'?embed=1':''))}
+ function close(){M('');if(location.search.includes('create='))history.replaceState(null,'',location.pathname+location.hash)}
  function jump(){play.current.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  const example="import { createDemo } from '@mdshishirhossain/interactive-demo-engine'\nimport flow from './scenario.json'\n\nconst demo = createDemo(flow)\ndemo.run('"+a.steps[0].id+"')\nconsole.log(demo.read().state) // "+a.steps[0].to+"\nconst snapshot = demo.encode()"
  return <div className={'shell '+(dark?'dark ':'')+(embed?'embedded':'')}>
- {!embed&&<><header><div className="wrap row"><a className="brand" href={base}><img src={base+"mark.svg"}/>Demo Engine</a><nav>
+ {!embed&&<><header><div className="wrap row"><a className="brand" href={base}><img src={base+"mark.svg"}/>Demo Engine</a><nav><a href={cloud}>Studio ↗</a>
  <button onClick={jump}>Playground</button><button onClick={()=>M('Quickstart')}>Docs</button></nav>
  <div className="actions"><button className="circle" aria-label="Toggle theme" onClick={()=>{localStorage.setItem('appearance',dark?'light':'dark');D(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
  <a className="button git" href={repo}>GitHub <ArrowUpRight/></a></div></div></header>
- <section className="hero wrap"><div className="intro"><div className="eyebrow"><span/>Open source <b>·</b> v0.1.0</div>
- <h1>Put your product<br/>in <em>their hands.</em></h1>
- <p>Turn a workflow into a hands-on demo. Let anyone switch roles, rewind decisions and share a working snapshot.</p>
- <div className="actions"><button className="primary" onClick={jump}><Play fill="currentColor"/>Try a demo</button><button onClick={()=>M('Quickstart')}><Terminal/>Get the SDK</button></div>
- </div><div className="drawing"><Stack/></div></section></>}
+ <section className="hero wrap"><div className="intro"><div className="eyebrow"><span/>Open source <b>·</b> v0.2.0</div>
+ <h1>Show your app<br/><em>step by step.</em></h1>
+ <p>Let a customer try your product before signing up. Choose who does what, then share a link they can play through.</p>
+ <div className="actions"><button className="primary" onClick={jump}><Play fill="currentColor"/>Try a demo</button><button onClick={()=>M('Demo builder')}><Layers/>Build yours</button></div>
+ </div><div className="drawing"><Stack/></div></section>
+ <section className="wrap how">{[['01','Describe a task','Start with an example or write up to six steps.'],['02','Play both sides','Be the dispatcher, then the courier and the customer.'],['03','Share a copy','Send a link or save to Studio for opt-in progress reports.']].map(([n,t,d])=><div key={n}><small>{n}</small><b>{t}</b><p>{d}</p></div>)}</section></>}
  <main className="wrap" ref={play}>
- <div className="row heading"><h2>{embed?'Demo Engine':'Live playground'}</h2><div className="actions">{!embed&&<button className="maker" onClick={()=>M('Demo builder')}><Layers/>{draft?'Edit demo':'Create demo'}</button>}</div></div>
+ <div className="row heading"><h2>{embed?'Demo Engine':'Try it yourself'}</h2><div className="actions">{!embed&&<button className="maker" onClick={()=>M('Demo builder')}><Layers/>{draft?'Edit demo':'Create demo'}</button>}</div></div>
  {invalid&&<p role="alert">This link is invalid. A fresh delivery demo is open.</p>}
  <section className="board">
  <div className="tabs" aria-label="Scenarios">{all.map((x,j)=>{const I=icons[j]||Layers;return <button key={j} disabled={i===j} aria-pressed={i===j} onClick={()=>choose(j)}><I/>{x.title}</button>})}</div>
@@ -105,9 +109,10 @@ function App(){
  <button disabled={!n} onClick={()=>{engine.backTo(n-1);engine.switchRole(a.steps[n-1].role)}}><Undo2/>Undo last step</button></>}
  </aside></div></section>
  <div className="row caption"><span>Sample data only. No external actions.</span>{embed?<a href={url} target="_blank" rel="noreferrer">Open in Demo Engine ↗</a>:<button className="plain" onClick={()=>M('Embed demo')}><Code2/>Embed demo</button>}</div>
+  {!embed&&<><div className="actions toolsrow"><a className="button primary" href={cloudLink}>{step?'Save to Studio':'Save from start'} <ArrowUpRight/></a><a className="button" href={cloud}>My demos</a><button onClick={()=>M('Quickstart')}><Terminal/>Get SDK</button></div>{!config&&<Application i={i}/>}</>}
  </main>
  {!embed&&<><section className="wrap build"><div><small>DEVELOPER TOOLKIT</small><h2>Build your own demo</h2><p>Define roles and steps in JSON. Use the JavaScript core or connect a React component. No backend required.</p><button onClick={()=>M('Quickstart')}><BookOpen/>Read quickstart</button></div><div className="snippet"><div className="row"><small>scenario.json</small><CopyButton value={JSON.stringify({id:a.id,initial:a.initial,roles:a.roles,steps:a.steps},null,2)} label="Copy full config"/></div><pre>{JSON.stringify({id:a.id,roles:a.roles,initial:a.initial,steps:[a.steps[0]]},null,2)}</pre></div></section>
- <footer className="wrap row"><a href="https://mdshishirhossain.vercel.app/">MD. Shishir Hossain ↗</a><a href={repo}>MIT License · GitHub ↗</a></footer></>}
+ <MockLab/><footer className="wrap row"><a href="https://mdshishirhossain.vercel.app/">MD. Shishir Hossain ↗</a><a href={repo}>MIT License · GitHub ↗</a></footer></>}
  {modal&&<Modal title={modal} close={close}>{modal==='Demo builder'?<Builder flow={draft} apply={next=>{saveDraft(next);set({i:4,config:next,engine:createDemo(next)});history.replaceState(null,'',location.pathname);C(false);close();requestAnimationFrame(jump)}}/>:modal==='Quickstart'?<>
  <p>Install the versioned SDK archive directly from this site. React is optional.</p><pre>{install}</pre><CopyButton value={install} label="Copy install command"/>
  <h3>1. Save the example</h3><p>Paste this configuration into scenario.json next to your JavaScript module.</p><CopyButton value={JSON.stringify({id:a.id,initial:a.initial,roles:a.roles,steps:a.steps},null,2)} label={'Copy '+a.title+' JSON'}/>

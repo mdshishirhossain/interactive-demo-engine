@@ -81,3 +81,21 @@ test('builder rejects invalid and oversized content',()=>{
  assert.throws(()=>loadCustom('build.'+'A'.repeat(1450)))
  assert.throws(()=>customFlow(['Title',['X','Print']]))
 })
+import {createMockApi} from './sdk/mock.js'
+test('mock order changes stay in the active sandbox',async()=>{
+ const a=createMockApi(),b=createMockApi()
+ const list=async client=>(await client.fetch('/orders')).json()
+ assert.deepEqual(await list(a),await list(b))
+ await a.fetch('/orders/1001',{method:'PATCH',body:'{"status":"sent"}'})
+ assert.equal((await list(a))[0].status,'sent')
+ assert.equal((await list(b))[0].status,'queued')
+ a.reset();assert.deepEqual(await list(a),await list(b))
+})
+test('mock rejects invalid input and never falls through',async()=>{
+ assert.throws(()=>createMockApi({count:101}))
+ const api=createMockApi()
+ assert.equal((await api.fetch('/unknown')).status,404)
+ assert.equal((await api.fetch('/orders/1001',{method:'PATCH',body:'{}'})).status,422)
+ const controller=new AbortController();controller.abort()
+ await assert.rejects(api.fetch('/orders',{signal:controller.signal}))
+})

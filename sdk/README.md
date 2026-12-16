@@ -1,6 +1,6 @@
 # Interactive Demo Engine
 
-[**Open the playground ↗**](https://demo-engine-shishir.vercel.app/) · [Try a parcel already in transit](https://demo-engine-shishir.vercel.app/#v1.parcel.Courier.step0.step1) · [Examples](https://github.com/mdshishirhossain/interactive-demo-engine/blob/main/site/scenarios.js)
+[**Build a demo ↗**](https://mdshishirhossain.github.io/interactive-demo-engine/) · [Vercel playground](https://demo-engine-shishir.vercel.app/) · [Try a parcel already in transit](https://demo-engine-shishir.vercel.app/#v1.parcel.Courier.step0.step1) · [Examples](site/scenarios.js)
 
 Build a working product walkthrough with roles, reversible actions and shareable links. A visitor can pick up a parcel as a courier, hand it to a recipient and share that moment with someone else. Each visitor gets their own copy.
 
@@ -9,12 +9,16 @@ Build a working product walkthrough with roles, reversible actions and shareable
 - Local CLI for creating a starter workflow and checking reachability.
 - Four fictional examples covering delivery, transfers, home tours and group travel.
 
+## Build without code
+
+Open [Demo builder](https://mdshishirhossain.github.io/interactive-demo-engine/) and choose **Create demo**. Give it an English title and 2–6 actions, each assigned to a role. Select **Run demo**, take a step, then **Share** to copy a self-contained link. Use **Embed demo** to copy an iframe, or **Inspect** to copy the JSON configuration for your application. Each visitor gets a separate copy. Save your link before closing the page.
+
 ## Start in a minute
 
-Install the 0.1.0 beta archive directly from the playground. There is no registry release yet.
+Install the 0.2.0 beta archive directly from the playground. There is no registry release yet.
 
 ```sh
-npm install https://demo-engine-shishir.vercel.app/mdshishirhossain-interactive-demo-engine-0.1.0.tgz
+npm install https://demo-engine-shishir.vercel.app/mdshishirhossain-interactive-demo-engine-0.2.0.tgz
 npx demo-engine init scenario.json
 npx demo-engine check scenario.json
 ```
@@ -98,7 +102,7 @@ flowchart LR
   B --> G[Share link]
 ```
 
-Use short IDs containing letters, digits, hyphens or underscores, up to 48 characters each. Use unique step IDs and a new scenario ID when changing the meaning of a workflow. A session supports up to 60 events. Give each host application its own workflow and renderer. Hosted links recognize the four bundled examples.
+Use short IDs containing letters, digits, hyphens or underscores, up to 48 characters each. Use unique step IDs and a new scenario ID when changing the meaning of a workflow. A session supports up to 60 events. Give each host application its own workflow and renderer. Hosted links support the four bundled examples and simple linear workflows made with Create demo. The builder accepts 2–6 steps with English labels. Custom links encode the complete scenario and trace in the fragment. Share a link before closing the tab to keep your work.
 
 Each snapshot includes the selected role and action sequence. It has no signature, authentication or expiry. Anyone can edit it or switch roles. Never put secrets or customer data into the workflow. Treat all demos as simulations and keep them disconnected from production actions. Reloading restores the linked starting point. To save later edits, share a new link.
 
@@ -118,3 +122,29 @@ The build runs the test suite, compiles the playground and creates the SDK archi
 Open an issue with a minimal fictional scenario, expected behavior and reproduction steps. Include tests for any change to history or replay semantics.
 
 MIT © MD. Shishir Hossain
+
+
+## Mock API
+
+Inject a fetch-compatible function into a demo client instead of replacing global fetch. Each instance owns its synthetic records. The same seed creates the same starting point. This fixture supports order lists, individual records and status changes only.
+
+```js
+import { createMockApi } from '@mdshishirhossain/interactive-demo-engine/mock'
+const api = createMockApi({ seed: 42, count: 8, delay: 100 })
+const orders = await (await api.fetch('/orders')).json()
+await api.fetch('/orders/1001', { method: 'PATCH', body: JSON.stringify({status:'sent'}) })
+api.reset()
+```
+
+## Studio beta
+
+[Studio](https://demo-studio-shishir.vercel.app/) stores up to five snapshots per free workspace. Save the owner key privately. Losing it means losing access. A published Studio link can be revoked. Only consenting sessions contribute to counts. Counts represent plays, not unique people or verified conversions. Simple playground links are self-contained and cannot be revoked. Use sample data in both modes.
+
+## Try the SDK in context
+
+- [Haulpoint](https://haulpoint-shishir.vercel.app/?challenge) — Rescue a delivery and collect the correct amount.
+- [Tallywave](https://tallywave-shishir.vercel.app/?challenge) — Compare a purchase before and after payday.
+- [DwellAtlas](https://dwellatlas-shishir.vercel.app/?challenge) — Compare rent including commuting costs.
+- [Roamfold](https://roamfold-shishir.vercel.app/?challenge) — Reconcile shared expenses.
+
+These apps use the SDK to transition between a challenge and a result. Their business calculations live in the respective host apps.

@@ -15,10 +15,10 @@ Open [Demo builder](https://mdshishirhossain.github.io/interactive-demo-engine/)
 
 ## Start in a minute
 
-Install the 0.1.0 beta archive directly from the playground. There is no registry release yet.
+Install the 0.2.0 beta archive directly from the playground. There is no registry release yet.
 
 ```sh
-npm install https://demo-engine-shishir.vercel.app/mdshishirhossain-interactive-demo-engine-0.1.0.tgz
+npm install https://demo-engine-shishir.vercel.app/mdshishirhossain-interactive-demo-engine-0.2.0.tgz
 npx demo-engine init scenario.json
 npx demo-engine check scenario.json
 ```
@@ -122,3 +122,29 @@ The build runs the test suite, compiles the playground and creates the SDK archi
 Open an issue with a minimal fictional scenario, expected behavior and reproduction steps. Include tests for any change to history or replay semantics.
 
 MIT © MD. Shishir Hossain
+
+
+## Mock API
+
+Inject a fetch-compatible function into a demo client instead of replacing global fetch. Each instance owns its synthetic records. The same seed creates the same starting point. This fixture supports order lists, individual records and status changes only.
+
+```js
+import { createMockApi } from '@mdshishirhossain/interactive-demo-engine/mock'
+const api = createMockApi({ seed: 42, count: 8, delay: 100 })
+const orders = await (await api.fetch('/orders')).json()
+await api.fetch('/orders/1001', { method: 'PATCH', body: JSON.stringify({status:'sent'}) })
+api.reset()
+```
+
+## Studio beta
+
+[Studio](https://demo-studio-shishir.vercel.app/) stores up to five snapshots per free workspace. Save the owner key privately. Losing it means losing access. A published Studio link can be revoked. Only consenting sessions contribute to counts. Counts represent plays, not unique people or verified conversions. Simple playground links are self-contained and cannot be revoked. Use sample data in both modes.
+
+## Try the SDK in context
+
+- [Haulpoint](https://haulpoint-shishir.vercel.app/?challenge) — Rescue a delivery and collect the correct amount.
+- [Tallywave](https://tallywave-shishir.vercel.app/?challenge) — Compare a purchase before and after payday.
+- [DwellAtlas](https://dwellatlas-shishir.vercel.app/?challenge) — Compare rent including commuting costs.
+- [Roamfold](https://roamfold-shishir.vercel.app/?challenge) — Reconcile shared expenses.
+
+These apps use the SDK to transition between a challenge and a result. Their business calculations live in the respective host apps.
