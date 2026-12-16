@@ -1,1 +1,1 @@
-export default { server:{fs:{allow:['.']}} }
+export default { base:'./', server:{fs:{allow:['.']}} }

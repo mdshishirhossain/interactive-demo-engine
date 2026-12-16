@@ -11,6 +11,7 @@ import {loadCustom} from './custom'
 import {Stack,Route} from './Art.jsx'
 import './style.css'
 
+const base=new URL('.',location.href).href
 const repo='https://github.com/mdshishirhossain/interactive-demo-engine'
 const embed=new URLSearchParams(location.search).has('embed')
 const icons=[Truck,Wallet,House,Plane]
@@ -58,9 +59,9 @@ function App(){
  const s=useDemo(engine),a=config||examples[i],n=s.history.length,step=s.next[0],Icon=icons[i]
  const [modal,M]=useState(''),[code,C]=useState(false),[dark,D]=useState(()=>localStorage.getItem('appearance')==='dark')
  const play=useRef()
- const url=location.origin+'/#'+(config?'build.'+config.encoded+'.':'')+engine.encode()
+ const url=base+'#'+(config?'build.'+config.encoded+'.':'')+engine.encode()
  const iframe='<iframe title="'+a.subtitle+' demo" src="'+url.replace('/#','/?embed=1#')+'" width="100%" height="900" loading="lazy"></iframe>'
- const install='npm install '+location.origin+'/mdshishirhossain-interactive-demo-engine-0.1.0.tgz'
+ const install='npm install '+base+'mdshishirhossain-interactive-demo-engine-0.1.0.tgz'
  useEffect(()=>{
   if(!embed&&location.hash)play.current.scrollIntoView()
   function change(){const data=start();if(data.config)saveDraft(data.config);set(data);play.current.scrollIntoView()}
@@ -72,7 +73,7 @@ function App(){
  function jump(){play.current.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  const example="import { createDemo } from '@mdshishirhossain/interactive-demo-engine'\nimport flow from './scenario.json'\n\nconst demo = createDemo(flow)\ndemo.run('"+a.steps[0].id+"')\nconsole.log(demo.read().state) // "+a.steps[0].to+"\nconst snapshot = demo.encode()"
  return <div className={'shell '+(dark?'dark ':'')+(embed?'embedded':'')}>
- {!embed&&<><header><div className="wrap row"><a className="brand" href="/"><img src="/mark.svg"/>Demo Engine</a><nav>
+ {!embed&&<><header><div className="wrap row"><a className="brand" href={base}><img src={base+"mark.svg"}/>Demo Engine</a><nav>
  <button onClick={jump}>Playground</button><button onClick={()=>M('Quickstart')}>Docs</button></nav>
  <div className="actions"><button className="circle" aria-label="Toggle theme" onClick={()=>{localStorage.setItem('appearance',dark?'light':'dark');D(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
  <a className="button git" href={repo}>GitHub <ArrowUpRight/></a></div></div></header>
