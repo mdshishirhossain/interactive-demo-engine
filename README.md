@@ -15,15 +15,25 @@ Open [Demo builder](https://mdshishirhossain.github.io/interactive-demo-engine/)
 
 ## Start in a minute
 
-Install the 0.2.0 beta archive directly from the playground. There is no registry release yet.
+Install the 0.3.0 beta archive directly from the playground. There is no registry release yet.
 
 ```sh
-npm install https://demo-engine-shishir.vercel.app/mdshishirhossain-interactive-demo-engine-0.2.0.tgz
+npm install https://mdshishirhossain.github.io/interactive-demo-engine/mdshishirhossain-interactive-demo-engine-0.3.0.tgz
 npx demo-engine init scenario.json
 npx demo-engine check scenario.json
 ```
 
 Use Node 20 or newer for the CLI. The init command refuses to overwrite existing files.
+
+## Catch a workflow that traps a visitor
+
+Run `node sdk/cli.js audit audit-example.json` from a checkout or `npx demo-engine audit scenario.json` after installation. Delete the **accept** transition in a copy of the example. Both states remain reachable, but now neither can finish. The audit reports both under `trapped` and exits with status 1. Restore the transition to see a two-action finish.
+
+The same report is available as `analyzeDemo(config)`. Two breadth-first searches measure distance from the start and distance to any ending across roles. An ending has no outgoing action. The CLI flags disconnected actions and states whose shortest complete route exceeds the 60-action history limit. A user can still spend the budget by repeating an optional loop. For intentionally endless simulations use the older `check` command.
+
+### Reproduce the measurement
+
+Run `node benchmark.js` in the repository. A synthetic fan-out with 10,000 actions took 32.68 ms median and 100.59 ms p95 in one Node 24.24.0 development run. Five warmups preceded 30 timed runs including validation and cloning. Each result was checked for 10,000 endings. The figures describe this fixture and machine only.
 
 ## JavaScript
 

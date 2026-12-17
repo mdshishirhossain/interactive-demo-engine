@@ -15,3 +15,13 @@ export interface Demo {
  encode():string
 }
 export declare function createDemo(config:Scenario, link?:string):Demo
+
+export interface DemoAnalysis {
+  reachable: string[]
+  endings: string[]
+  unreachableSteps: string[]
+  trapped: string[]
+  overBudget: string[]
+  shortestFinish: number | null
+}
+export declare function analyzeDemo(config: Scenario): DemoAnalysis

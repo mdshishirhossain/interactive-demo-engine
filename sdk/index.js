@@ -60,3 +60,37 @@ export function createDemo(config, link) {
     reset, restore
   })
 }
+
+/** Analyze all roles together. A terminal state has no outgoing transitions. */
+export function analyzeDemo(config) {
+  createDemo(config)
+  const outgoing = new Map(), incoming = new Map()
+  function add(map, key, value) {
+    if (!map.has(key)) map.set(key, [])
+    map.get(key).push(value)
+  }
+  for (const step of config.steps) {
+    add(outgoing, step.from, step.to)
+    add(incoming, step.to, step.from)
+  }
+  function distances(seeds, edges) {
+    const result = new Map(seeds.map(key => [key, 0]))
+    for (const [key, depth] of result) {
+      for (const next of edges.get(key) ?? []) {
+        if (!result.has(next)) result.set(next, depth + 1)
+      }
+    }
+    return result
+  }
+  const forward = distances([config.initial], outgoing)
+  const reachable = [...forward.keys()]
+  const endings = reachable.filter(s => !outgoing.has(s))
+  const reverse = distances(endings, incoming)
+  return {
+    reachable, endings,
+    unreachableSteps: config.steps.filter(s => !forward.has(s.from)).map(s => s.id),
+    trapped: reachable.filter(s => !reverse.has(s)),
+    overBudget: reachable.filter(s => reverse.has(s) && forward.get(s) + reverse.get(s) > 60),
+    shortestFinish: reverse.get(config.initial) ?? null
+  }
+}

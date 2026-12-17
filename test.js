@@ -99,3 +99,28 @@ test('mock rejects invalid input and never falls through',async()=>{
  const controller=new AbortController();controller.abort()
  await assert.rejects(api.fetch('/orders',{signal:controller.signal}))
 })
+
+import {analyzeDemo} from './sdk/index.js'
+const graph = edges => ({id:'sample',initial:'s0',roles:['Agent'],steps:edges.map(([from,to],i)=>({
+  from:'s'+from,to:'s'+to,id:'a'+i,role:'Agent'
+}))})
+test('audit separates terminal states, trapped branches and disconnected actions',()=>{
+  const d=graph([[0,1],[1,2],[2,1],[0,3],[4,5]])
+  assert.deepEqual(analyzeDemo(d),{reachable:['s0','s1','s3','s2'],endings:['s3'],unreachableSteps:['a4'],trapped:['s1','s2'],overBudget:[],shortestFinish:1})
+})
+test('an optional cycle with an exit can finish',()=>{
+  const r=analyzeDemo(graph([[0,1],[1,0],[1,2]]))
+  assert.deepEqual(r.trapped,[])
+  assert.equal(r.shortestFinish,2)
+})
+test('closed loops have no shortest completion',()=>{
+  assert.equal(analyzeDemo(graph([[0,0]])).shortestFinish,null)
+})
+test('audit respects the exact 60 action limit including branch detours',()=>{
+  const chain=Array.from({length:60},(_,i)=>[i,i+1])
+  assert.deepEqual(analyzeDemo(graph(chain)).overBudget,[])
+  assert.deepEqual(analyzeDemo(graph([...chain,[0,61],[61,1]])).overBudget,['s61'])
+})
+test('invalid scenario fails validation before traversal',()=>{
+  assert.throws(()=>analyzeDemo(graph([])))
+})

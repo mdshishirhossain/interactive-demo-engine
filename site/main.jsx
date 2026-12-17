@@ -64,7 +64,7 @@ function App(){
  const cloud='https://demo-studio-shishir.vercel.app/'
  const cloudLink=cloud+'#save.'+(config?'build.'+config.encoded+'.':'')+(step?engine.encode():createDemo(a).encode())
  const iframe='<iframe title="'+a.subtitle+' demo" src="'+url.replace('/#','/?embed=1#')+'" width="100%" height="900" loading="lazy"></iframe>'
- const install='npm install '+base+'mdshishirhossain-interactive-demo-engine-0.2.0.tgz'
+ const install='npm install '+base+'mdshishirhossain-interactive-demo-engine-0.3.0.tgz'
  useEffect(()=>{
   if(!embed&&location.hash)play.current.scrollIntoView()
   function change(){const data=start();if(data.config)saveDraft(data.config);set(data);play.current.scrollIntoView()}
@@ -80,7 +80,7 @@ function App(){
  <button onClick={jump}>Playground</button><button onClick={()=>M('Quickstart')}>Docs</button></nav>
  <div className="actions"><button className="circle" aria-label="Toggle theme" onClick={()=>{localStorage.setItem('appearance',dark?'light':'dark');D(!dark)}}>{dark?<Sun/>:<Moon/>}</button>
  <a className="button git" href={repo}>GitHub <ArrowUpRight/></a></div></div></header>
- <section className="hero wrap"><div className="intro"><div className="eyebrow"><span/>Open source <b>·</b> v0.2.0</div>
+ <section className="hero wrap"><div className="intro"><div className="eyebrow"><span/>Open source <b>·</b> v0.3.0</div>
  <h1>Show your app<br/><em>step by step.</em></h1>
  <p>Let a customer try your product before signing up. Choose who does what, then share a link they can play through.</p>
  <div className="actions"><button className="primary" onClick={jump}><Play fill="currentColor"/>Try a demo</button><button onClick={()=>M('Demo builder')}><Layers/>Build yours</button></div>

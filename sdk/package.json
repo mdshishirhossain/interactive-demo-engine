@@ -1,6 +1,6 @@
 {
   "name": "@mdshishirhossain/interactive-demo-engine",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "MIT",
   "description": "Build replayable, role-based product demos from finite workflows.",

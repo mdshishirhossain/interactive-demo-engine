@@ -1,0 +1,8 @@
+{
+  "id":"review","roles":["Author","Editor"],"initial":"Draft",
+  "steps":[
+    {"id":"submit","from":"Draft","to":"Review","role":"Author"},
+    {"id":"accept","from":"Review","to":"Published","role":"Editor"},
+    {"id":"revise","from":"Review","to":"Draft","role":"Editor"}
+  ]
+}
